@@ -11,14 +11,14 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;font-size:1rem;line-height:1.6;padding:0;padding-top:constant(safe-area-inset-top);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.wrap{max-width:920px;margin:0 auto;padding:0 clamp(14px,4vw,24px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(14px,4vw,24px)}
 h1{font-size:clamp(1.7rem,5.5vw,2.8rem);line-height:1.12;margin:22px 0 8px;letter-spacing:-.02em}
 h2{font-size:clamp(1.35rem,4vw,1.7rem);margin:0 0 10px}
 h3{font-size:1.05rem;margin:22px 0 6px}
-p{max-width:70ch;margin:0 0 12px}
+p{max-width:85ch;margin:0 0 12px}
 .mut{color:var(--mut)}
 header{border-bottom:1px solid var(--ln);padding-bottom:6px}
-nav{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:4px;padding:8px 0}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 0}
 nav a{flex:0 0 auto;white-space:nowrap;padding:6px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;border:1px solid transparent}
 nav a:hover{border-color:var(--ln)}
 nav a[aria-current="page"]{background:var(--ac);color:#fff}
@@ -55,6 +55,9 @@ label.ck input{margin:5px 10px 0 0;flex:0 0 auto}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--sf);color:var(--ink);border-color:var(--ln)}
 .opt.good{background:var(--ok);border-color:var(--ok);color:#fff}
 .opt.bad{background:var(--er);border-color:var(--er);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;grid-gap:24px;gap:24px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+#qz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));grid-gap:0 32px;gap:0 32px}
 .pager{display:flex;justify-content:space-between;align-items:center;margin:30px 0 40px;padding-top:16px;border-top:1px solid var(--ln)}
 .pager span{color:var(--mut);font-size:.9rem;text-align:center;padding:0 8px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
@@ -113,11 +116,11 @@ label.ck input{margin:5px 10px 0 0;flex:0 0 auto}
 
 <section class="pg" id="p-https" data-t="HTTPS y flujo">
 <h2>HTTPS, TLS y el flujo cliente-servidor</h2>
-<p>HTTPS es HTTP dentro de un canal TLS. TLS cifra los datos para que nadie en el camino los lea, autentica al servidor con un certificado digital firmado por una autoridad certificadora y verifica la integridad para detectar alteraciones. Para datos de salud o credenciales, es el mínimo indispensable.</p>
-<pre>Cliente ──(1) handshake TLS: certificado y claves──▶ Servidor
+<div class="two"><div><p>HTTPS es HTTP dentro de un canal TLS. TLS cifra los datos para que nadie en el camino los lea, autentica al servidor con un certificado digital firmado por una autoridad certificadora y verifica la integridad para detectar alteraciones. Para datos de salud o credenciales, es el mínimo indispensable.</p></div>
+<pre style="margin-top:0">Cliente ──(1) handshake TLS: certificado y claves──▶ Servidor
 Cliente ──(2) Solicitud: método + URI + headers + body──▶ Servidor
 Servidor ──(3) Procesamiento: autenticación, validación, lógica, BD
-Cliente ◀──(4) Respuesta: código + headers + body── Servidor</pre>
+Cliente ◀──(4) Respuesta: código + headers + body── Servidor</pre></div>
 </section>
 
 <section class="pg" id="p-sdlc" data-t="Diseño seguro">
@@ -151,22 +154,22 @@ Cliente ◀──(4) Respuesta: código + headers + body── Servidor</pre>
 <section class="pg" id="p-caso" data-t="Caso HealthPulse">
 <h2>Caso HealthPulse: Canvas de cumplimiento</h2>
 <p>Marca lo que tu arquitectura ya cumple. Cada punto responde a un control de las páginas anteriores.</p>
-<div class="bar"><i id="pb"></i></div><p id="pt" class="mut"></p>
-<div id="ck"></div>
-<div class="note">Evento disruptivo: ¿qué pasa si se filtra la base de datos? Tu plan debe incluir contención, notificación y corrección de la arquitectura. Defiéndelo en 3 minutos.</div>
+<div class="two"><div><div class="bar"><i id="pb"></i></div><p id="pt" class="mut"></p>
+<div id="ck"></div></div>
+<div class="note" style="margin-top:0">Evento disruptivo: ¿qué pasa si se filtra la base de datos? Tu plan debe incluir contención, notificación y corrección de la arquitectura. Defiéndelo en 3 minutos.</div></div>
 </section>
 
 <section class="pg" id="p-dom" data-t="DOM y red">
 <h2>DOM y tráfico de red</h2>
 <p>El DOM es el árbol de objetos que el navegador construye a partir del HTML. Cada etiqueta es un nodo con padre, hijos y hermanos.</p>
-<pre class="tree" style="background:var(--sf);color:var(--ink)">html
+<div class="two"><div><pre class="tree" style="background:var(--sf);color:var(--ink)">html
 └── body
     ├── header           (hermano de main y footer)
     ├── main
     │   ├── section#pacientes
     │   │   └── ul.lista  ← aquí se insertan los datos
     │   └── div
-    └── footer</pre>
+    └── footer</pre></div><div>
 <p>Al cargar la página, un script llama a <code>fetch("/api/pacientes")</code>. En la pestaña Network aparece una solicitud Fetch/XHR con método, código de estado, encabezados y un cuerpo JSON. El script recorre ese JSON y crea elementos <code>li</code> dentro de la lista: la respuesta del servidor es lo que modifica el DOM.</p>
 <pre>fetch("/api/pacientes")
   .then(r =&gt; r.json())
@@ -174,13 +177,13 @@ Cliente ◀──(4) Respuesta: código + headers + body── Servidor</pre>
     const li = document.createElement("li");
     li.textContent = p.nombre;
     document.querySelector(".lista").append(li);
-  }));</pre>
+  }));</pre></div></div>
 <p>Ese mismo JSON es lo que un scraper puede consumir directamente, sin analizar el HTML.</p>
 </section>
 
 <section class="pg" id="p-scraper" data-t="Scraper">
 <h2>Scraper en Python, de básico a modular</h2>
-<pre>import requests
+<div class="two"><div><pre>import requests
 from bs4 import BeautifulSoup
 
 r = requests.get(url, headers={"User-Agent": "practica-escolar"}, timeout=10)
@@ -189,7 +192,7 @@ soup = BeautifulSoup(r.text, "html.parser")
 for a in soup.find_all("a"):
     print(a.get_text(strip=True), a.get("href"))</pre>
 <p><code>requests.get()</code> hace la petición, los headers identifican al cliente, <code>BeautifulSoup</code> convierte el HTML en un árbol, <code>find_all("a")</code> encuentra los enlaces, <code>get_text()</code> da su texto y <code>get("href")</code> su destino.</p>
-<h3>Arquitectura para varias fuentes</h3>
+</div><div><h3 style="margin-top:0">Arquitectura para varias fuentes</h3>
 <pre>proyecto/
 ├── main.py          # menú y flujo, sin lógica de ninguna fuente
 ├── config.py
@@ -199,7 +202,7 @@ for a in soup.find_all("a"):
     ├── base.py          # clase Source: fetch(), parse(), normalize()
     ├── __init__.py      # REGISTRO = {"1": ScrapingSandbox, "2": OpenLibrary}
     ├── scrapingsandbox.py
-    └── openlibrary.py</pre>
+    └── openlibrary.py</pre></div></div>
 <p>Para sumar una tercera fuente se crea un archivo en <code>sources/</code> y se registra. <code>main.py</code>, <code>db.py</code> y <code>utils.py</code> no cambian. Usa solo sitios públicos, respeta sus términos y no hagas solicitudes masivas.</p>
 </section>
 
